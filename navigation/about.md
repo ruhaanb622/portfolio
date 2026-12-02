@@ -320,8 +320,8 @@ For my AP CSP capstone, my team works with the **SFI Foundation**. I’ve worked
 
     <section class="about-section" id="places" aria-labelledby="places-heading">
         <h2 id="places-heading">Places in My Story</h2>
-        <p>San Diego is home, India is part of my family’s story, and a Formula 1 road-trip itinerary took shape around Nevada and Utah.</p>
-        <div id="grid_container" class="ocs__frame ocs__grid ocs__grid--card"></div>
+        <p>San Diego is home, and India is where my family’s story began.</p>
+        <div id="grid_container" class="ocs__frame ocs__grid ocs__grid--card cols-2"></div>
     </section>
 
     <script>
@@ -339,18 +339,6 @@ For my AP CSP capstone, my team works with the **SFI Foundation**. I’ve worked
                     flag: "in.png",
                     greeting: "Namaste from India!",
                     description: "My family is originally from India, and it’s an important part of my heritage."
-                },
-                {
-                    name: "Nevada",
-                    flag: "us-nv.png",
-                    greeting: "Hello, Nevada!",
-                    description: "The Las Vegas Grand Prix was the starting point for my road-trip itinerary."
-                },
-                {
-                    name: "Utah",
-                    flag: "us-ut.png",
-                    greeting: "Hello, Utah!",
-                    description: "Zion National Park was the Utah stop I picked for that same trip."
                 }
             ];
 
