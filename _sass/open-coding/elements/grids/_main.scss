@@ -276,3 +276,41 @@ $ocs-color-grid-hues: 0, 40, 70, 120, 160, 200, 240, 280, 320;
     }
   }
 }
+
+// A theme-aware boundary for grids and other grouped content.
+.ocs__frame {
+  box-sizing: border-box;
+  padding: $spacing-md;
+  border: 1px solid var(--ui-border);
+  border-radius: $radius-lg;
+  background: var(--panel-mid);
+  color: var(--pref-text-color);
+}
+
+// Captioned galleries let each image keep its native aspect ratio.
+.ocs__grid--gallery.ocs__grid--captioned {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: $spacing-lg;
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+  }
+
+  .ocs__grid-cell {
+    display: block;
+    aspect-ratio: auto;
+    margin: 0;
+
+    .ocs__image-frame {
+      border: 0;
+    }
+
+    img {
+      height: auto;
+    }
+
+    figcaption {
+      padding: $spacing-sm $spacing-md;
+    }
+  }
+}

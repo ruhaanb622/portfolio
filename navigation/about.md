@@ -3,6 +3,17 @@ layout: post
 title: About Me
 permalink: /about/
 comments: true
+gallery_images:
+  - file: ruhaan-outdoors-1.webp
+    alt: Ruhaan taking a selfie outdoors under a bright blue sky
+    caption: Outside under a bright blue sky.
+    width: 620
+    height: 826
+  - file: ruhaan-outdoors-2.webp
+    alt: Ruhaan taking a selfie outdoors wearing an Under Armour shirt
+    caption: A sunny day outdoors.
+    width: 620
+    height: 826
 ---
 
 <div class="about-page">
@@ -14,8 +25,7 @@ comments: true
             I’m Ruhaan Bansal. I enjoy turning interests like tennis, Formula 1,
             and gaming into opportunities to learn design, algorithms, and
             software development. This page is both my story and a working
-            example of responsive CSS, accessible HTML, and JavaScript DOM
-            manipulation.
+            example of accessible HTML, JavaScript DOM manipulation, and shared Sass.
         </p>
         <div class="profile-actions">
             <a class="profile-link primary" href="#current-focus">See what I’m building</a>
@@ -36,57 +46,35 @@ comments: true
         <a class="jump-link" href="#journey">Coding journey</a>
     </nav>
 
-    <!-- INTRO -->
-    <div class="about-intro" id="story">
-        <h2>👋 About Me</h2>
+<section class="about-intro" id="story" aria-labelledby="story-heading" markdown="block">
 
-        <p>
-            Hey! I was born and raised here in San Diego, and my family is originally from India.
-            I'm interested in technology, coding, sports, and gaming.
-        </p>
+## About Me {#story-heading}
 
-        <p>
-            I'm currently taking
-            <strong>AP Computer Science Principles (AP CSP)</strong>.
-            I started getting into computer science during my freshman year
-            when I took <strong>CSSE</strong>.
-        </p>
+I’m Ruhaan Bansal. I grew up in San Diego, and my family is originally from India. I first got into coding through **CSSE** as a freshman and now take **AP Computer Science Principles**.
 
-        <p>
-            Since then, I've enjoyed learning how to code, building projects,
-            and figuring out how technology works.
-            Outside of coding, I enjoy playing <strong>tennis</strong>,
-            watching <strong>Formula 1</strong>, and playing
-            <strong>video games</strong>.
-        </p>
-    </div>
+For my AP CSP capstone, my team works with the **SFI Foundation**. I’ve worked on making motorsports safety specifications easier to find. I’m also interested in robotics, CAD, and the engineering behind Formula 1. Outside class, I play tennis and enjoy video games.
+
+</section>
 
 
     <!-- PHOTO GALLERY -->
     <section class="photo-gallery" id="gallery" aria-labelledby="gallery-heading">
         <h2 id="gallery-heading">📷 Photo Gallery</h2>
         <p>A couple of moments from life outside the code editor.</p>
-        <div class="photo-gallery-grid">
-            <figure class="photo-gallery-card">
-                <img
-                    src="{{ '/images/about/ruhaan-outdoors-1.webp' | relative_url }}"
-                    alt="Ruhaan taking a selfie outdoors under a bright blue sky"
-                    width="620"
-                    height="826"
-                    loading="lazy"
-                >
-                <figcaption>Outside under a bright blue sky.</figcaption>
+        <div class="ocs__grid ocs__grid--gallery ocs__grid--captioned">
+            {% for photo in page.gallery_images %}
+            <figure class="ocs__grid-cell">
+                <div class="ocs__image-frame ocs__image-frame--cover">
+                    {% assign image_path = '/images/about/' | append: photo.file %}
+                    <img src="{{ image_path | relative_url }}"
+                         alt="{{ photo.alt | escape }}"
+                         width="{{ photo.width }}"
+                         height="{{ photo.height }}"
+                         loading="lazy">
+                </div>
+                <figcaption>{{ photo.caption | escape }}</figcaption>
             </figure>
-            <figure class="photo-gallery-card">
-                <img
-                    src="{{ '/images/about/ruhaan-outdoors-2.webp' | relative_url }}"
-                    alt="Ruhaan taking a selfie outdoors wearing an Under Armour shirt"
-                    width="620"
-                    height="826"
-                    loading="lazy"
-                >
-                <figcaption>A sunny day outdoors.</figcaption>
-            </figure>
+            {% endfor %}
         </div>
     </section>
 
@@ -223,31 +211,31 @@ comments: true
             the next version instead of treating a finished page as the whole story.
         </p>
 
-        <div class="workflow-grid">
-            <article class="workflow-card">
+        <div class="about-detail-grid ocs__grid ocs__grid--card">
+            <article class="workflow-card ocs__grid-cell">
                 <span class="workflow-number">01 · Plan</span>
                 <h3>Define the purpose</h3>
                 <p>I begin with the user, the required outcome, and the evidence needed for review.</p>
             </article>
-            <article class="workflow-card">
+            <article class="workflow-card ocs__grid-cell">
                 <span class="workflow-number">02 · Build</span>
                 <h3>Create in small steps</h3>
                 <p>I use VS Code and focused changes so each part is understandable and testable.</p>
             </article>
-            <article class="workflow-card">
+            <article class="workflow-card ocs__grid-cell">
                 <span class="workflow-number">03 · Debug</span>
                 <h3>Investigate the cause</h3>
                 <p>I compare expected and actual behavior, isolate the failure, and retest the correction.</p>
             </article>
-            <article class="workflow-card">
+            <article class="workflow-card ocs__grid-cell">
                 <span class="workflow-number">04 · Verify</span>
                 <h3>Publish with evidence</h3>
                 <p>I review the diff, inspect GitHub Actions, test the live page, and document what changed.</p>
             </article>
         </div>
 
-        <div class="skill-grid" aria-label="Skills and tools">
-            <article class="skill-card">
+        <div class="about-detail-grid ocs__grid ocs__grid--card" aria-label="Skills and tools">
+            <article class="skill-card ocs__grid-cell">
                 <h3>Languages and logic</h3>
                 <p>I practice expressing the same idea clearly across different environments.</p>
                 <div class="skill-tags">
@@ -257,17 +245,17 @@ comments: true
                     <span class="skill-tag">Algorithms</span>
                 </div>
             </article>
-            <article class="skill-card">
+            <article class="skill-card ocs__grid-cell">
                 <h3>Portfolio development</h3>
                 <p>I combine readable content, semantic structure, responsive styling, and interaction.</p>
                 <div class="skill-tags">
                     <span class="skill-tag">Markdown</span>
                     <span class="skill-tag">HTML</span>
-                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">Sass</span>
                     <span class="skill-tag">Jekyll</span>
                 </div>
             </article>
-            <article class="skill-card">
+            <article class="skill-card ocs__grid-cell">
                 <h3>Engineering workflow</h3>
                 <p>I connect local development to version history, automated builds, and live verification.</p>
                 <div class="skill-tags">
@@ -277,7 +265,7 @@ comments: true
                     <span class="skill-tag">Actions</span>
                 </div>
             </article>
-            <article class="skill-card">
+            <article class="skill-card ocs__grid-cell">
                 <h3>Responsible AI use</h3>
                 <p>I use AI for ideas and debugging, then rerun, compare, correct, and explain the output myself.</p>
                 <div class="skill-tags">
@@ -287,6 +275,14 @@ comments: true
                 </div>
             </article>
         </div>
+
+        <p>
+            The story is written in Markdown, HTML gives the page structure, and JavaScript
+            loops over the location data to build the flag cards. An OCS class like
+            <code>ocs__grid--card</code> applies a component in the markup, while the
+            <code>card-grid</code> Sass mixin defines reusable layout rules. Jekyll compiles
+            the Sass into the shared stylesheet used here and in the blog index.
+        </p>
 
         <div class="evidence-links" aria-label="Development evidence">
             <a class="evidence-link" href="https://github.com/ruhaanb622/portfolio/issues/1">Checkpoint 1 evidence</a>
@@ -302,18 +298,18 @@ comments: true
             These goals move my portfolio from individual practice toward a
             collaborative product with transparent decisions and useful testing.
         </p>
-        <div class="goal-grid">
-            <article class="goal-card">
+        <div class="about-detail-grid ocs__grid ocs__grid--card">
+            <article class="goal-card ocs__grid-cell">
                 <span class="goal-status">Collaboration</span>
                 <h3>Build with the team</h3>
                 <p>Create a shared repository and backlog, divide ownership, and use review instead of completing every part alone.</p>
             </article>
-            <article class="goal-card">
+            <article class="goal-card ocs__grid-cell">
                 <span class="goal-status">Product</span>
                 <h3>Prototype the recommender</h3>
                 <p>Turn the tennis questionnaire into explainable racquet, string, and grip recommendation rules.</p>
             </article>
-            <article class="goal-card">
+            <article class="goal-card ocs__grid-cell">
                 <span class="goal-status">Communication</span>
                 <h3>Explain decisions earlier</h3>
                 <p>Share progress and blockers, ask for feedback sooner, and document why each important choice was made.</p>
@@ -322,50 +318,64 @@ comments: true
     </section>
 
 
-    <!-- INTERACTIVE FLAG GRID -->
-    <div class="about-section" id="places">
-        <h2>Places  That Shaped Me</h2>
-        <p>
-            My story connects the place I call home with the culture and
-            traditions my family comes from.
-        </p>
-        <div id="flag-grid" class="flag-grid" aria-live="polite"></div>
-    </div>
+    <section class="about-section" id="places" aria-labelledby="places-heading">
+        <h2 id="places-heading">Places in My Story</h2>
+        <p>San Diego is home, India is part of my family’s story, and a Formula 1 road-trip itinerary took shape around Nevada and Utah.</p>
+        <div id="grid_container" class="ocs__frame ocs__grid ocs__grid--card"></div>
+    </section>
 
     <script>
-        const placesThatShapedMe = [
-            {
-                flag: "https://upload.wikimedia.org/wikipedia/commons/0/01/Flag_of_California.svg",
-                greeting: "Hey from California!",
-                description: "San Diego is the city where I was born and raised."
-            },
-            {
-                flag: "https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg",
-                greeting: "Namaste from India!",
-                description: "India is where my family is from and an important part of my heritage."
+        {
+            const flagSource = "https://flagcdn.com/w160/";
+            const places = [
+                {
+                    name: "California",
+                    flag: "us-ca.png",
+                    greeting: "Hey from California!",
+                    description: "I was born and raised in San Diego."
+                },
+                {
+                    name: "India",
+                    flag: "in.png",
+                    greeting: "Namaste from India!",
+                    description: "My family is originally from India, and it’s an important part of my heritage."
+                },
+                {
+                    name: "Nevada",
+                    flag: "us-nv.png",
+                    greeting: "Hello, Nevada!",
+                    description: "The Las Vegas Grand Prix was the starting point for my road-trip itinerary."
+                },
+                {
+                    name: "Utah",
+                    flag: "us-ut.png",
+                    greeting: "Hello, Utah!",
+                    description: "Zion National Park was the Utah stop I picked for that same trip."
+                }
+            ];
+
+            const grid = document.getElementById("grid_container");
+
+            for (const place of places) {
+                const card = document.createElement("article");
+                card.className = "ocs__grid-cell";
+
+                const flag = document.createElement("img");
+                flag.className = "ocs__image-frame ocs__image-frame--thumbnail";
+                flag.src = flagSource + place.flag;
+                flag.alt = "Flag of " + place.name;
+                flag.loading = "lazy";
+
+                const greeting = document.createElement("h3");
+                greeting.textContent = place.greeting;
+
+                const description = document.createElement("p");
+                description.textContent = place.description;
+
+                card.append(flag, greeting, description);
+                grid.append(card);
             }
-        ];
-
-        const flagGrid = document.getElementById("flag-grid");
-
-        placesThatShapedMe.forEach((place) => {
-            const card = document.createElement("article");
-            card.className = "flag-card";
-
-            const flag = document.createElement("img");
-            flag.src = place.flag;
-            flag.alt = `${place.greeting.replace("!", "")} flag`;
-            flag.loading = "lazy";
-
-            const greeting = document.createElement("h3");
-            greeting.textContent = place.greeting;
-
-            const description = document.createElement("p");
-            description.textContent = place.description;
-
-            card.append(flag, greeting, description);
-            flagGrid.appendChild(card);
-        });
+        }
     </script>
 
     <script>
