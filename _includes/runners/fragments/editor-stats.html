@@ -1,5 +1,11 @@
-<span class="lineCount">Lines: 1</span>
-<span class="charCount">Characters: 0</span>
+{% if include.initial_code %}
+  {% assign initial_lines = include.initial_code | newline_to_br | split: '<br />' | size %}
+  <span class="lineCount">Lines: {{ initial_lines | at_least: 1 }}</span>
+  <span class="charCount">Characters: {{ include.initial_code | size }}</span>
+{% else %}
+  <span class="lineCount">Lines: 1</span>
+  <span class="charCount">Characters: 0</span>
+{% endif %}
 {% if include.extra_controls %}
   {{ include.extra_controls }}
 {% endif %}

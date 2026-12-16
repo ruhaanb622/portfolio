@@ -55,7 +55,7 @@ Real pair example (Cookie Clicker):
 - // GAME_RUNNER: Cookie Clicker Mini Game with large cookie | hide_edit: true, panel: cookie_intro_game, slot: right, layout: row, ratio: 20-80, gap: 1rem, width: 100%, height: 520px
 
 Runner options:
-- autostart: true|false  Auto-runs the game when the runner initializes. Default: false.
+- autostart: true|false  Auto-runs a UI or game runner when it initializes. Default: false.
 
 Game-runner specific options:
 - hide_edit, width, height, editor_height
@@ -438,6 +438,7 @@ class UiRunner:
                 '   challenge=' + challenge_name,
                 '   code=' + code_name,
                 '   render_mode="' + render_mode + '"',
+                '   autostart="' + ('true' if self.options.get('autostart') is True else 'false') + '"',
                 '%}',
                 '',
             ]

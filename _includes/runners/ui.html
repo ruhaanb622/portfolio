@@ -1,4 +1,5 @@
 <!-- Reusable UI Runner Component -->
+{% assign ui_initial_code = include.code | strip %}
 <div class="ui-runner-container" id="ui-runner-{{ include.runner_id }}" data-storage-key="{{ page.permalink | replace: '/', '_' }}_{{ include.runner_id }}">
   {% include runners/fragments/challenge-box.html challenge=include.challenge %}
 
@@ -10,11 +11,12 @@
       <button type="button" class="ocs__btn utility clear" data-hook="clear" title="Clear Storage" aria-label="Clear Storage"></button>
   {% endcapture %}
   {% capture ui_runner_bottom_controls %}
-    {% include runners/fragments/editor-stats.html %}
+    {% include runners/fragments/editor-stats.html initial_code=ui_initial_code %}
   {% endcapture %}
   {% include runners/fragments/editor-container.html
      top_controls=ui_runner_top_controls
      bottom_controls=ui_runner_bottom_controls
+     initial_code=ui_initial_code
   %}
 
   <div class="output-container">
@@ -22,7 +24,7 @@
       <span>UI Output</span>
       <button type="button" class="ocs__btn utility reset" data-hook="reset" title="Reset" aria-label="Reset"></button>
     </div>
-    <div class="ui-output" id="ui-output-{{ include.runner_id }}"></div>
+    <div class="ui-output" id="ui-output-{{ include.runner_id }}">{% if include.autostart == 'true' and include.render_mode == 'html' %}{{ ui_initial_code }}{% endif %}</div>
   </div>
 </div>
 
@@ -33,7 +35,9 @@ import { BaseRunner, UiExecutor } from '{{ site.baseurl }}/assets/js/pages/runne
   const container = document.getElementById('ui-runner-{{ include.runner_id }}');
   if (!container) return;
   
-  const defaultCode = `{{ include.code }}`.trim();
+  // Use the real textarea as the source of truth, including before CodeMirror loads.
+  const textarea = container.querySelector('.editor-textarea');
+  const defaultCode = textarea.value.trim();
   const autostart = "{{ include.autostart | default: 'false' }}" === "true";
   const renderMode = "{{ include.render_mode | default: 'javascript' }}";
   const fallbackCode = renderMode === "html" ? "<p>Write HTML here</p>" : "// Write your JavaScript code here";
@@ -60,9 +64,17 @@ import { BaseRunner, UiExecutor } from '{{ site.baseurl }}/assets/js/pages/runne
     runner.applyScopedStyle(`#ui-output-{{ include.runner_id }} { min-height: ${outputHeight}; max-height: ${outputHeight}; height: ${outputHeight}; }`);
   }
 
+  // Keep the underlying form control synchronized with the visible editor.
+  if (editor) {
+    editor.save();
+    editor.on('change', () => editor.save());
+  } else {
+    textarea.addEventListener('input', () => runner.updateStats());
+  }
+
   const uiOutput = container.querySelector('.ui-output');
   const uiExecutor = new UiExecutor({
-    editor,
+    editor: runner,
     outputElement: uiOutput,
     renderMode,
   });
