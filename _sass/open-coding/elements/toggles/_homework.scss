@@ -1,0 +1,85 @@
+// Scoped OCS toggle grammar for the settings homework.
+$homework-toggle-purple: #8b5cf6;
+
+@mixin homework-toggle-track($enabled) {
+  @if $enabled {
+    background: var(--green, #16a34a);
+    border-color: var(--green, #16a34a);
+  } @else {
+    background: var(--panel, #4b5563);
+    border-color: var(--ui-border, #94a3b8);
+  }
+}
+
+.toggle-homework {
+  .ocs__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    width: fit-content;
+    margin-block: 0.75rem;
+    cursor: pointer;
+  }
+
+  .ocs__toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .ocs__toggle-track {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 28px;
+    box-sizing: border-box;
+    border: 1px solid;
+    border-radius: 999px;
+    @include homework-toggle-track(false);
+    transition: background 160ms ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 160ms ease;
+    }
+  }
+
+  .ocs__toggle-input:checked + .ocs__toggle-track {
+    @include homework-toggle-track(true);
+
+    &::before {
+      transform: translateX(24px);
+    }
+  }
+
+  .ocs__toggle[data-variant="purple"] .ocs__toggle-input:checked + .ocs__toggle-track {
+    background: $homework-toggle-purple;
+    border-color: $homework-toggle-purple;
+  }
+
+  .ocs__toggle-input:focus-visible + .ocs__toggle-track {
+    outline: 2px solid var(--pref-accent-color, #60a5fa);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ocs__toggle-track,
+    .ocs__toggle-track::before {
+      transition: none;
+    }
+  }
+}

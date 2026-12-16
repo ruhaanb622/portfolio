@@ -1,4 +1,5 @@
 <!-- Reusable Code Runner Component -->
+{% assign code_initial_source = include.code | strip %}
 <div class="code-runner-container"
   id="runner-{{ include.runner_id }}"
   data-runner-id="{{ include.runner_id }}"
@@ -37,11 +38,12 @@
       </select>
   {% endcapture %}
   {% capture code_runner_bottom_controls %}
-    {% include runners/fragments/editor-stats.html %}
+    {% include runners/fragments/editor-stats.html initial_code=code_initial_source %}
   {% endcapture %}
   {% include runners/fragments/editor-container.html
      top_controls=code_runner_top_controls
      bottom_controls=code_runner_bottom_controls
+     initial_code=code_initial_source
   %}
 
   <div class="output-container">
@@ -141,6 +143,12 @@ import { pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api
       styleSelectedText: true
     }
   });
+
+  // Expose the current editor source through the underlying form control, too.
+  if (editor) {
+    editor.save();
+    editor.on('change', () => editor.save());
+  }
 
   const langSelect = container.querySelector('.languageSelect');
   const fontSizeSelect = container.querySelector('.fontSizeSelect');
